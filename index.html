@@ -405,11 +405,11 @@ body[data-estilo="b"] .semana button,body[data-estilo="b"] .demo input,body[data
     var b=f.querySelector("button"),datos={_subject:"Nueva solicitud de demo (web Andantec)",_template:"table"};
     ["nombre","empresa","email","telefono","camiones"].forEach(function(k){datos[k]=f.elements[k].value.trim()});
     est.textContent="Enviando…";b.disabled=true;
-    var ctl=new AbortController(),tmp=setTimeout(function(){ctl.abort()},15000);
-    fetch(f.dataset.envio,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(datos)})
+    var tmp=setTimeout(function(){est.textContent="Sigue enviándose: puede tardar hasta medio minuto. No cierres la página.";},5000);
+    fetch(f.dataset.envio,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(datos)})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(){est.textContent="Solicitud recibida. Te contactaremos en un día laborable.";f.reset();})
-      .catch(function(){est.textContent="No se ha podido enviar desde aquí. Escríbenos a andantecsolutions@gmail.com y te contestamos.";})
+      .then(function(){clearTimeout(tmp);est.textContent="Solicitud recibida. Te contactaremos en un día laborable.";f.reset();})
+      .catch(function(){clearTimeout(tmp);est.textContent="No se ha podido enviar desde aquí. Escríbenos a andantecsolutions@gmail.com y te contestamos.";})
       .then(function(){clearTimeout(tmp);b.disabled=false;});
   });
 })();

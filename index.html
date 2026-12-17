@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andantec para flotas</title>
+<meta name="claude:search" content="Página de presentación de Andantec, una aplicación para pequeñas empresas de transporte. Explica cómo los chóferes envían partes, DeCA y tickets con una foto y la oficina ve quién falta cada día. Incluye tres paneles de ejemplo con datos inventados un bloque que crece al bajar por la página y un formulario para reservar una demo. Estilo oscuro con titulares grandes, tipo landing de software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{ /* una columna ancha; texto a la izquierda y panel del producto a la derecha, alternando */
+  --fondo:#F4F6F9; --tarjeta:#FFFFFF; --texto:#14202E; --texto-2:#566477; --linea:#DCE3EC;
+  --acento:#1F6FB2; --acento-osc:#17568B; --sobre-acento:#FFFFFF; --tinte:#E6F0F9;
+  --ok:#17794A; --ok-f:#E2F4EA; --aviso:#8A5A00; --aviso-f:#FCEFD2; --rojo:#B3261E; --rojo-f:#FBE6E4;
+  --titulo:"Space Grotesk",system-ui,sans-serif; --cuerpo:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --fondo:#0E1520; --tarjeta:#172231; --texto:#E8EEF5; --texto-2:#9FB0C3; --linea:#2A3A4E;
+  --acento:#5AA9E6; --acento-osc:#7DBCEC; --sobre-acento:#0B1522; --tinte:#1B2F45;
+  --ok:#6FD3A0; --ok-f:#143526; --aviso:#F0C36A; --aviso-f:#3A2E12; --rojo:#F2938C; --rojo-f:#40201D;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --fondo:#0E1520; --tarjeta:#172231; --texto:#E8EEF5; --texto-2:#9FB0C3; --linea:#2A3A4E;
+  --acento:#5AA9E6; --acento-osc:#7DBCEC; --sobre-acento:#0B1522; --tinte:#1B2F45;
+  --ok:#6FD3A0; --ok-f:#143526; --aviso:#F0C36A; --aviso-f:#3A2E12; --rojo:#F2938C; --rojo-f:#40201D;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 17px/1.55 var(--cuerpo)}
+h1,h2,h3{font-family:var(--titulo);text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:inherit} .ancho{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font:600 16px var(--cuerpo);text-decoration:none;border:1.5px solid var(--acento);background:var(--acento);color:var(--sobre-acento)}
+.btn:hover{background:var(--acento-osc);border-color:var(--acento-osc)} .btn.sec{background:transparent;color:var(--acento)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-estilo="b">
+
+<style>
+.cab{position:sticky;top:0;z-index:5;background:var(--tarjeta);border-bottom:1px solid var(--linea)}
+.cab .ancho{display:flex;align-items:center;gap:20px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;font:700 20px var(--titulo);text-decoration:none}
+.marca svg{width:30px;height:30px}
+.cab nav{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+.cab nav a{text-decoration:none;color:var(--texto-2)} .cab nav a:hover{color:var(--texto)}
+@media (max-width:760px){.cab nav{display:none}.cab .btn{margin-left:auto}}
+</style>
+<header class="cab">
+  <div class="ancho">
+    <a class="marca" href="#inicio" aria-label="Andantec, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acento)"/><path d="M8 22 16 9l8 13h-4.2L16 15.6 12.2 22z" fill="var(--sobre-acento)"/></svg>
+      Andantec
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#partes">Partes</a><a href="#deca">DeCA</a><a href="#camiones">Camiones</a><a href="#como">Cómo empezar</a>
+    </nav>
+    <a class="btn" href="#demo">Reservar una demo</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:60px 0 26px}
+.hero .eti{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--cuerpo);color:var(--acento-osc);background:var(--tinte);border-radius:999px;padding:6px 14px;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,6vw,66px);line-height:1.03;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--acento)}
+.hero p.sub{font-size:20px;color:var(--texto-2);max-width:60ch;margin:22px 0 28px}
+.hero .acciones{display:flex;gap:12px;flex-wrap:wrap}
+.docs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0;padding:0;list-style:none}
+.docs li{border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto-2);border-radius:999px;padding:6px 14px;font:500 14px var(--cuerpo)}
+.vista{padding:10px 0 30px}
+.crece{transform-origin:50% 0;will-change:transform}
+.vista .panel{box-shadow:0 30px 60px -40px rgba(20,32,46,.45)}
+.cuatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.cuatro div{border:1px solid var(--linea);border-radius:14px;padding:14px;min-width:0}
+.cuatro div.act{border-color:var(--acento)} .cuatro div.act b{color:var(--acento)}
+.cuatro span{display:block;font-size:13.5px;color:var(--texto-2)} .cuatro b{display:block;font:700 30px var(--titulo);line-height:1.2}
+.cuatro small{color:var(--texto-2);font-size:13px}
+.punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:6px}
+@media (max-width:700px){.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ref{padding:18px 0 34px}
+.ref .ancho{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.ref img{width:72px;height:auto;display:block}
+.ref p{margin:0;color:var(--texto-2);max-width:60ch} .ref p strong{color:var(--texto);font-weight:600}
+.ref .dato{text-align:right} .ref .dato b{display:block;font:700 40px var(--titulo);color:var(--acento);line-height:1}
+.ref .dato span{font-size:14px;color:var(--texto-2)}
+.ref .nota{grid-column:1/-1;font-size:13px;color:var(--texto-2);border-top:1px solid var(--linea);padding-top:12px}
+@media (max-width:700px){.ref .ancho{grid-template-columns:auto minmax(0,1fr)}.ref .dato{grid-column:1/-1;text-align:left}}
+</style>
+<section class="hero" id="inicio">
+  <div class="ancho">
+    <div class="eti">Gestión documental para flotas de transporte</div>
+    <h1>Toda tu flota, <em>sin papeles ni WhatsApp</em></h1>
+    <p class="sub">Los chóferes envían cada documento con una foto desde el móvil. La oficina controla en una sola pantalla qué ha llegado, qué falta y qué hay que revisar.</p>
+    <div class="acciones">
+      <a class="btn" href="#demo">Reservar una demo</a>
+      <a class="btn sec" href="#partes">Ver cómo funciona</a>
+    </div>
+    <ul class="docs" aria-label="Qué gestiona">
+      <li>Partes de trabajo</li><li>DeCA</li><li>Vales</li><li>Albaranes de planta</li><li>Gasoil y gastos</li><li>ITV y vencimientos</li>
+    </ul>
+  </div>
+</section>
+
+<section class="vista" aria-label="Ejemplo de la pantalla de inicio">
+  <div class="ancho">
+    <div class="panel crece" data-min="0.86">
+      <div class="barra"><h3>Inicio · miércoles 16 de diciembre</h3><span class="ej">Datos de ejemplo</span></div>
+      <div class="cuatro">
+        <div class="act"><span>Por revisar</span><b class="num">3</b><small>El más antiguo es de ayer</small></div>
+        <div><span>DeCA hoy</span><b class="num">14</b><small>13 correctos · 1 por revisar</small></div>
+        <div><span>Partes hoy</span><b class="num">6 de 8</b><small>Faltan 2 chóferes</small></div>
+        <div><span>Servicio</span><b style="font-size:19px;line-height:1.9"><i class="punto"></i>Todo funciona</b><small>Archivo al día</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ref" aria-label="Quién la usa">
+  <div class="ancho">
+    <img src="hormacado-azul.png" alt="Logo de Hormacado" width="256" height="245">
+    <p><strong>En uso diario en Hormacado.</strong> Empresa valenciana de transporte de hormigón y áridos. Sus 8 chóferes envían partes, DeCA y gastos desde la aplicación, y la oficina trabaja con todo ordenado en un solo sitio.</p>
+    <div class="dato"><b class="num">30 %</b><span>menos tiempo de oficina</span></div>
+    <div class="nota">Estimación propia a partir del uso en Hormacado. El ahorro depende del tamaño de la flota y de cómo se trabaje hoy.</div>
+  </div>
+</section>
+
+<style>
+.caso{padding:46px 0}
+.caso .ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center}
+.caso.inv .txt{order:2}
+.caso .n{font:600 14px var(--cuerpo);color:var(--acento);margin-bottom:10px}
+.caso h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12}
+.caso .txt p{color:var(--texto-2);max-width:52ch}
+.caso ul.pts{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:10px}
+.caso ul.pts li{padding-left:26px;position:relative}
+.caso ul.pts li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.panel{background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:20px;font-size:15px;min-width:0}
+.panel .barra{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.panel h3{font-size:19px}
+.ej{font:500 12px var(--cuerpo);color:var(--texto-2);border:1px solid var(--linea);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.fila{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--linea)}
+.fila .quien{flex:1;min-width:0} .fila .quien b{display:block;font-weight:600} .fila .quien span{color:var(--texto-2);font-size:13.5px}
+.chip{border-radius:999px;padding:3px 11px;font:600 13px var(--cuerpo);white-space:nowrap}
+.c-ok{background:var(--ok-f);color:var(--ok)} .c-av{background:var(--aviso-f);color:var(--aviso)} .c-ro{background:var(--rojo-f);color:var(--rojo)} .c-gr{background:var(--tinte);color:var(--texto-2)}
+.num{font-variant-numeric:tabular-nums}
+@media (max-width:860px){.caso .ancho{grid-template-columns:1fr;gap:24px}.caso.inv .txt{order:0}}
+</style>
+
+<style>
+.resumen{display:flex;align-items:baseline;gap:8px;margin-bottom:8px} .resumen b{font:700 30px var(--titulo)}
+.prog{height:8px;border-radius:8px;background:var(--tinte);overflow:hidden;margin-bottom:14px} .prog i{display:block;height:100%;background:var(--acento);border-radius:8px}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.semana button{font:600 12.5px var(--cuerpo);border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto);border-radius:10px;padding:7px 2px;cursor:pointer;line-height:1.3}
+.semana button small{display:block;font-weight:500;color:var(--texto-2)}
+.semana button.comp{border-color:var(--ok)} .semana button.inc{border-color:var(--rojo)} .semana button.lib{color:var(--texto-2)}
+.semana button[aria-pressed="true"]{background:var(--tinte);border-width:2px}
+</style>
+<section class="caso" id="partes">
+  <div class="ancho">
+    <div class="txt">
+      <div class="n">Partes de trabajo</div>
+      <h2>Sabes quién falta antes de que acabe el día</h2>
+      <p>El chófer hace una foto al parte en papel y lo envía. La aplicación lo lee, lo compara con el camión y el chófer, y te lo deja listo para dar por bueno.</p>
+      <ul class="pts">
+        <li>Lista diaria de quién ha enviado y quién no.</li>
+        <li>Aviso al móvil del chófer si se le olvida el parte.</li>
+        <li>Vacaciones, bajas y taller marcados para que no cuenten como falta.</li>
+        <li>Si la foto no se lee, se pide otra con un botón.</li>
+      </ul>
+    </div>
+    <div class="panel crece" data-min="0.93" aria-label="Ejemplo de la pantalla de partes">
+      <div class="barra"><h3 id="p-titulo">Partes de hoy</h3><span class="ej">Datos de ejemplo</span></div>
+      <div class="semana" role="group" aria-label="Últimos 7 días">
+        <button type="button" class="comp" data-d="0" aria-pressed="false">J 10<small>8/8</small></button>
+        <button type="button" class="inc" data-d="1" aria-pressed="false">V 11<small>7/8</small></button>
+        <button type="button" class="lib" data-d="2" aria-pressed="false">S 12<small>Libre</small></button>
+        <button type="button" class="lib" data-d="3" aria-pressed="false">D 13<small>Libre</small></button>
+        <button type="button" class="comp" data-d="4" aria-pressed="false">L 14<small>8/8</small></button>
+        <button type="button" class="comp" data-d="5" aria-pressed="false">M 15<small>8/8</small></button>
+        <button type="button" class="inc" data-d="6" aria-pressed="true">X 16<small>6/8</small></button>
+      </div>
+      <div class="resumen"><b class="num" id="p-cifra">6 de 8</b><span id="p-texto">han enviado su parte</span></div>
+      <div class="prog"><i id="p-barra" style="width:75%"></i></div>
+      <div id="p-lista">
+        <div class="fila"><div class="quien"><b>Rubén Castaño</b><span>Su último parte es del martes</span></div><span class="chip c-ro">Falta</span></div>
+        <div class="fila"><div class="quien"><b>Iván Morell</b><span>Su último parte es del martes</span></div><span class="chip c-ro">Falta</span></div>
+        <div class="fila"><div class="quien"><b>Dani Ferrando</b><span>4821 KLM · enviado a las 17:42</span></div><span class="chip c-av">Por revisar</span></div>
+        <div class="fila"><div class="quien"><b>Sergio Alapont</b><span>2290 JBC · enviado a las 18:05</span></div><span class="chip c-ok">Correcto</span></div>
+        <div class="fila"><div class="quien"><b>Marta Ribes</b><span>7714 LPR · enviado a las 18:20</span></div><span class="chip c-ok">Correcto</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="caso inv" id="deca">
+  <div class="ancho">
+    <div class="txt">
+      <div class="n">DeCA y albaranes</div>
+      <h2>Cada viaje, con su documento comprobado</h2>
+      <p>Desde octubre de 2026 el documento de control es digital. El chófer escanea el QR o manda la foto, y la aplicación comprueba que la matrícula, el conductor y la fecha son los suyos.</p>
+      <ul class="pts">
+        <li>Se guarda el PDF oficial, aunque el enlace caduque después.</li>
+        <li>Avisa si falta el DeCA de algún viaje del parte.</li>
+        <li>Detecta duplicados y documentos de otro camión.</li>
+        <li>Todo queda archivado y ordenado en tu propio OneDrive.</li>
+      </ul>
+    </div>
+    <div class="panel crece" data-min="0.93" aria-label="Ejemplo de la pantalla de DeCA">
+      <div class="barra"><h3>DeCA de este día</h3><span class="ej">Datos de ejemplo</span></div>
+      <div class="resumen"><b class="num">4 de 5</b><span>viajes con su DeCA</span><span class="chip c-av" style="margin-left:auto">Falta 1 DeCA</span></div>
+      <div class="fila"><div class="quien"><b>Albarán 1877204 · 07:12</b><span>4821 KLM · 26,48 t · Cantera Los Almendros</span></div><span class="chip c-ok">Correcto</span></div>
+      <div class="fila"><div class="quien"><b>Albarán 1877231 · 09:40</b><span>4821 KLM · 26,10 t · Cantera Los Almendros</span></div><span class="chip c-ok">Correcto</span></div>
+      <div class="fila"><div class="quien"><b>Albarán 1877266 · 11:55</b><span>4821 KLM · 25,92 t · Cantera Los Almendros</span></div><span class="chip c-ok">Correcto</span></div>
+      <div class="fila"><div class="quien"><b>Albarán 1877298 · 14:30</b><span>La matrícula leída es de otro camión</span></div><span class="chip c-av">Por revisar</span></div>
+      <div class="fila"><div class="quien"><b>Viaje 5 · 16:45</b><span>Sin documento todavía</span></div><span class="chip c-ro">Falta</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.cifras div{background:var(--fondo);border-radius:12px;padding:12px}
+.cifras span{display:block;font-size:13px;color:var(--texto-2)} .cifras b{font:700 21px var(--titulo)}
+@media (max-width:420px){.cifras{grid-template-columns:1fr}}
+</style>
+<section class="caso" id="camiones">
+  <div class="ancho">
+    <div class="txt">
+      <div class="n">Camiones, gasoil y gastos</div>
+      <h2>Lo que gasta y lo que le toca a cada camión</h2>
+      <p>Los repostajes y los gastos se envían igual que un parte. Con ellos y con las horas trabajadas, cada camión tiene su consumo, sus gastos del mes y sus fechas pendientes.</p>
+      <ul class="pts">
+        <li>Litros por hora de cada camión, de lleno a lleno.</li>
+        <li>ITV, tacógrafo y seguro con aviso antes de que venzan.</li>
+        <li>Gastos ordenados por mes para pasárselos a la gestoría.</li>
+      </ul>
+    </div>
+    <div class="panel crece" data-min="0.93" aria-label="Ejemplo de la ficha de un camión">
+      <div class="barra"><h3>4821 KLM · Hormigonera 4 ejes</h3><span class="ej">Datos de ejemplo</span></div>
+      <div class="cifras">
+        <div><span>Consumo</span><b class="num">9,4 L/h</b></div>
+        <div><span>Gasoil del mes</span><b class="num">1.386 €</b></div>
+        <div><span>Horas del mes</span><b class="num">142 h</b></div>
+      </div>
+      <div class="fila"><div class="quien"><b>ITV</b><span>Vence el 28/12/2026</span></div><span class="chip c-av">En 12 días</span></div>
+      <div class="fila"><div class="quien"><b>Revisión del tacógrafo</b><span>Vence el 14/03/2027</span></div><span class="chip c-ok">Al día</span></div>
+      <div class="fila"><div class="quien"><b>Seguro</b><span>Vence el 01/06/2027</span></div><span class="chip c-ok">Al día</span></div>
+      <div class="fila"><div class="quien"><b>Ticket de gasoil · 15/12</b><span>187,40 € · 132,9 L · 1,410 €/L</span></div><span class="chip c-gr">Gasoil</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.como{padding:46px 0}
+.como h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:22px}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0;margin:0;list-style:none;counter-reset:p}
+.pasos li{background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:22px;counter-increment:p}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--acento-osc);font:700 16px var(--titulo);margin-bottom:12px}
+.pasos h3{font-size:19px;margin-bottom:6px} .pasos p{margin:0;color:var(--texto-2);font-size:16px}
+@media (max-width:760px){.pasos{grid-template-columns:1fr}}
+</style>
+<section class="como" id="como">
+  <div class="ancho">
+    <h2>Cómo empezar</h2>
+    <ol class="pasos">
+      <li><h3>Hablamos 20 minutos</h3><p>Nos cuentas cómo recogéis hoy los partes y qué os quita más tiempo. Por videollamada o en persona si estás cerca de Valencia.</p></li>
+      <li><h3>Te enseñamos la demo</h3><p>Ves la aplicación funcionando con datos de ejemplo, en el ordenador y en el móvil de un chófer.</p></li>
+      <li><h3>La probáis con vuestra flota</h3><p>Los chóferes la instalan en su móvil sin pasar por ninguna tienda. La prueba es gratuita y sin compromiso.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.demo{padding:20px 0 70px}
+.demo .caja{background:var(--tarjeta);border:1px solid var(--linea);border-radius:22px;padding:38px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.demo h2{font-size:clamp(26px,3.2vw,38px)} .demo .intro{color:var(--texto-2);margin:12px 0 20px;max-width:48ch}
+.demo ul{padding:0;margin:0;list-style:none;display:grid;gap:12px}
+.demo ul li{padding-left:26px;position:relative}
+.demo ul li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.demo form{display:grid;gap:14px;align-content:start}
+.demo label{display:grid;gap:6px;font:600 14px var(--cuerpo)}
+.demo label small{font-weight:400;color:var(--texto-2)}
+.demo input{min-height:46px;border:1px solid var(--linea);border-radius:12px;padding:0 14px;font:400 16px var(--cuerpo);background:var(--fondo);color:var(--texto);width:100%}
+.demo input:focus-visible{outline:3px solid var(--acento);outline-offset:1px}
+.demo .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.demo .btn{width:100%;border:0;cursor:pointer}
+.demo .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.demo .legal{font-size:13px;color:var(--texto-2);margin:0}
+.demo #f-estado{margin:0;font-size:15px;border-radius:12px;padding:12px 14px;background:var(--aviso-f);color:var(--aviso)}
+.demo #f-estado[hidden]{display:none}
+@media (max-width:820px){.demo .caja{grid-template-columns:1fr;padding:26px;gap:26px}}
+@media (max-width:420px){.demo .dos{grid-template-columns:1fr}}
+.pie{border-top:1px solid var(--linea);padding:22px 0;color:var(--texto-2);font-size:14px}
+.pie .ancho{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="demo" id="demo">
+  <div class="ancho">
+    <div class="caja">
+      <div>
+        <h2>Reserva una demo</h2>
+        <p class="intro">Una sesión de 20 minutos, por videollamada o en tus instalaciones si estás en la provincia de Valencia.</p>
+        <ul>
+          <li>Vemos cómo gestionáis hoy los partes y la documentación.</li>
+          <li>Te enseñamos la aplicación en el ordenador y en el móvil de un chófer.</li>
+          <li>Valoramos juntos si encaja con vuestra forma de trabajar.</li>
+          <li>Sin coste y sin compromiso.</li>
+        </ul>
+      </div>
+      <form id="f-demo" data-envio="https://formsubmit.co/ajax/andantecsolutions@gmail.com" novalidate>
+        <label for="f-nombre">Nombre completo<input id="f-nombre" name="nombre" autocomplete="name" maxlength="80" required></label>
+        <label for="f-empresa">Empresa<input id="f-empresa" name="empresa" autocomplete="organization" maxlength="80" required></label>
+        <label for="f-email">Correo electrónico<input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+        <div class="dos">
+          <label for="f-telefono">Teléfono <small>(opcional)</small><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20"></label>
+          <label for="f-camiones">Camiones <small>(opcional)</small><input id="f-camiones" name="camiones" inputmode="numeric" maxlength="4"></label>
+        </div>
+        <div class="trampa" aria-hidden="true"><label for="f-web">No rellenar<input id="f-web" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit">Reservar una demo</button>
+        <p id="f-estado" role="status" hidden></p>
+        <p class="legal">Usaremos estos datos solo para contactar contigo sobre la demo. También puedes escribir a <a href="mailto:andantecsolutions@gmail.com">andantecsolutions@gmail.com</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---- Estilo B: editorial oscuro ---- */
+body[data-estilo="b"]{color-scheme:dark;--fondo:#0A0A0A;--tarjeta:#121212;--texto:#F5F5F2;--texto-2:#A3A39C;--linea:#2B2B28;--acento:#F5F5F2;--acento-osc:#FFFFFF;--sobre-acento:#0A0A0A;--tinte:#1C1C1A;--ok:#7FD8A6;--ok-f:#12301F;--aviso:#F0C36A;--aviso-f:#33290F;--rojo:#F2938C;--rojo-f:#3A1C19;--titulo:"Archivo",system-ui,sans-serif}
+body[data-estilo="b"] h1,body[data-estilo="b"] h2{font-weight:800;letter-spacing:-.035em}
+body[data-estilo="b"] .cab{background:#0A0A0A}
+body[data-estilo="b"] .btn{border-radius:999px;min-height:50px;padding:0 26px}
+body[data-estilo="b"] .hero{padding:110px 0 40px;text-align:center}
+body[data-estilo="b"] .hero h1{font-size:clamp(44px,8.6vw,104px);line-height:.96;max-width:13ch;margin:0 auto}
+body[data-estilo="b"] .hero h1 em{color:#6CB6F0}
+body[data-estilo="b"] .hero p.sub{margin:28px auto 34px;font-size:21px}
+body[data-estilo="b"] .hero .acciones,body[data-estilo="b"] .docs{justify-content:center}
+body[data-estilo="b"] .hero .eti{background:transparent;border:1px solid var(--linea);color:var(--texto-2)}
+body[data-estilo="b"] .docs li{background:transparent}
+body[data-estilo="b"] .panel,body[data-estilo="b"] .pasos li,body[data-estilo="b"] .demo .caja{border-radius:8px}
+body[data-estilo="b"] .vista .panel{box-shadow:0 0 0 1px #2B2B28,0 60px 120px -60px rgba(108,182,240,.35)}
+body[data-estilo="b"] .cuatro div.act{border-color:#6CB6F0} body[data-estilo="b"] .cuatro div.act b,body[data-estilo="b"] .ref .dato b,body[data-estilo="b"] .caso .n{color:#6CB6F0}
+body[data-estilo="b"] .prog i{background:#6CB6F0}
+body[data-estilo="b"] .ref{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:34px 0;margin:30px 0}
+body[data-estilo="b"] .ref .nota{border-top:0;padding-top:0}
+body[data-estilo="b"] .caso{padding:80px 0} body[data-estilo="b"] .caso h2,body[data-estilo="b"] .como h2,body[data-estilo="b"] .demo h2{font-size:clamp(32px,4.6vw,56px);line-height:1.02}
+body[data-estilo="b"] .semana button,body[data-estilo="b"] .demo input,body[data-estilo="b"] .cuatro div,body[data-estilo="b"] .cifras div{border-radius:6px}
+
+</style>
+<footer class="pie">
+  <div class="ancho"><span>© 2026 Andantec</span><span>Las pantallas de esta página muestran datos de ejemplo.</span></div>
+</footer>
+
+<script>
+(function(){
+  var dias=[
+    {t:"Partes del jueves 10",c:"8 de 8",x:"han enviado su parte",w:100,f:[]},
+    {t:"Partes del viernes 11",c:"7 de 8",x:"han enviado su parte",w:87.5,f:["Iván Morell"]},
+    {t:"Partes del sábado 12",c:"Libre",x:"no se espera ningún parte",w:0,f:[]},
+    {t:"Partes del domingo 13",c:"Libre",x:"no se espera ningún parte",w:0,f:[]},
+    {t:"Partes del lunes 14",c:"8 de 8",x:"han enviado su parte",w:100,f:[]},
+    {t:"Partes del martes 15",c:"8 de 8",x:"han enviado su parte",w:100,f:[]},
+    null];
+  var lista=document.getElementById("p-lista"),hoy=lista.innerHTML;
+  var gente=["Rubén Castaño","Iván Morell","Dani Ferrando","Sergio Alapont","Marta Ribes"];
+  function fila(n,falta){return '<div class="fila"><div class="quien"><b>'+n+'</b><span>'+(falta?"No ha enviado el parte":"Parte enviado")+'</span></div><span class="chip '+(falta?"c-ro":"c-ok")+'">'+(falta?"Falta":"Correcto")+'</span></div>';}
+  document.querySelectorAll(".semana button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".semana button").forEach(function(o){o.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      var d=dias[+b.dataset.d];
+      if(!d){document.getElementById("p-titulo").textContent="Partes de hoy";document.getElementById("p-cifra").textContent="6 de 8";document.getElementById("p-texto").textContent="han enviado su parte";document.getElementById("p-barra").style.width="75%";lista.innerHTML=hoy;return;}
+      document.getElementById("p-titulo").textContent=d.t;document.getElementById("p-cifra").textContent=d.c;document.getElementById("p-texto").textContent=d.x;document.getElementById("p-barra").style.width=d.w+"%";
+      if(d.c==="Libre"){lista.innerHTML='<div class="fila"><div class="quien"><b>Día libre</b><span>Solo cuenta quien envíe algún documento de ese día</span></div><span class="chip c-gr">Libre</span></div>';return;}
+      var fs=gente.filter(function(n){return d.f.indexOf(n)>=0}),es=gente.filter(function(n){return d.f.indexOf(n)<0});
+      lista.innerHTML=fs.map(function(n){return fila(n,true)}).join("")+es.map(function(n){return fila(n,false)}).join("");
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var red=window.matchMedia("(prefers-reduced-motion:reduce)").matches, els=[].slice.call(document.querySelectorAll(".crece")), pend=false;
+  function pinta(){pend=false;var h=window.innerHeight||800;
+    els.forEach(function(e){var min=parseFloat(e.dataset.min)||.9,r=e.parentNode.getBoundingClientRect();
+      var t=(h-r.top)/(h*0.75); t=Math.max(0,Math.min(1,t)); e.style.transform="scale("+(min+(1-min)*t).toFixed(4)+")";});}
+  if(!red&&els.length){pinta();window.addEventListener("scroll",function(){if(!pend){pend=true;requestAnimationFrame(pinta);}},{passive:true});window.addEventListener("resize",pinta);}
+  window.__t0=Date.now();
+  var f=document.getElementById("f-demo"),est=document.getElementById("f-estado");
+  f.addEventListener("submit",function(ev){ev.preventDefault();
+    var falta=["f-nombre","f-empresa","f-email"].filter(function(i){return !document.getElementById(i).value.trim()});
+    est.hidden=false;
+    if(falta.length){est.textContent="Faltan el nombre, la empresa o el correo.";document.getElementById(falta[0]).focus();return;}
+    var em=document.getElementById("f-email").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){est.textContent="Revisa el correo: no parece válido.";document.getElementById("f-email").focus();return;}
+    if(document.getElementById("f-web").value){est.textContent="Solicitud recibida.";return;}
+    var t0=window.__t0||0;if(Date.now()-t0<3000){est.textContent="Espera un momento y vuelve a pulsar.";return;}
+    var b=f.querySelector("button"),datos={_subject:"Nueva solicitud de demo (web Andantec)",_template:"table"};
+    ["nombre","empresa","email","telefono","camiones"].forEach(function(k){datos[k]=f.elements[k].value.trim()});
+    est.textContent="Enviando…";b.disabled=true;
+    fetch(f.dataset.envio,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(datos)})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(){est.textContent="Solicitud recibida. Te contactaremos en un día laborable.";f.reset();})
+      .catch(function(){est.textContent="No se ha podido enviar desde aquí. Escríbenos a andantecsolutions@gmail.com y te contestamos.";})
+      .then(function(){b.disabled=false;});
+  });
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

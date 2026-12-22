@@ -131,12 +131,12 @@ a{color:inherit} .ancho{max-width:1120px;margin:0 auto;padding:0 20px}
 <section class="vista" aria-label="Ejemplo de la pantalla de inicio">
   <div class="ancho">
     <div class="panel crece" data-min="0.86">
-      <div class="barra"><h3>Inicio · miércoles 16 de diciembre</h3><span class="ej">Datos de ejemplo</span></div>
+      <div class="barra"><h3 aria-level="2">Inicio · miércoles 16 de diciembre</h3><span class="ej">Datos de ejemplo</span></div>
       <div class="cuatro">
         <div class="act"><span>Por revisar</span><b class="num">3</b><small>El más antiguo es de ayer</small></div>
         <div><span>DeCA hoy</span><b class="num">14</b><small>13 correctos · 1 por revisar</small></div>
         <div><span>Partes hoy</span><b class="num">6 de 8</b><small>Faltan 2 chóferes</small></div>
-        <div><span>Servicio</span><b style="font-size:19px;line-height:1.9"><i class="punto"></i>Todo funciona</b><small>Archivo al día</small></div>
+        <div><span>Servicio</span><b class="estado" style="font-size:19px;line-height:1.9"><i class="punto"></i>Todo funciona</b><small>Archivo al día</small></div>
       </div>
     </div>
   </div>
@@ -370,6 +370,10 @@ body[data-estilo="b"] .prog i{background:#6CB6F0}
 body[data-estilo="b"] .ref{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:34px 0;margin:30px 0}
 body[data-estilo="b"] .ref .nota{border-top:0;padding-top:0}
 body[data-estilo="b"] .caso{padding:80px 0} body[data-estilo="b"] .caso h2,body[data-estilo="b"] .como h2,body[data-estilo="b"] .demo h2{font-size:clamp(32px,4.6vw,56px);line-height:1.02}
+@media (max-width:480px){body[data-estilo="b"] .cab .ancho{gap:12px} body[data-estilo="b"] .cab .btn{min-height:44px;padding:0 16px;font-size:15px;white-space:nowrap}}
+.resumen{flex-wrap:wrap} .resumen b{white-space:nowrap}
+@media (max-width:480px){.cuatro .estado{white-space:nowrap;font-size:15px!important;line-height:2.4!important}}
+@media (max-width:350px){body[data-estilo="b"] .cab .btn{padding:0 12px;font-size:14px} .cab .marca{font-size:18px;gap:8px} .cuatro .estado{white-space:normal}}
 body[data-estilo="b"] .semana button,body[data-estilo="b"] .demo input,body[data-estilo="b"] .cuatro div,body[data-estilo="b"] .cifras div{border-radius:6px}
 
 </style>
